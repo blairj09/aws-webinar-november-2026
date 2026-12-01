@@ -36,8 +36,8 @@ library(dplyr)
 library(ggplot2)
 
 Sys.setenv(POSIT_DEMO_WORKGROUP = "aurora-duckdb")
-source("athena.R")
-source("context.R")
+source(here::here("posit-assistant-eda", "athena.R"))
+source(here::here("posit-assistant-eda", "context.R"))
 
 whoami()
 athena_workgroup()

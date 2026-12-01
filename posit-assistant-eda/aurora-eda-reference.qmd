@@ -26,7 +26,7 @@ This file has one way to answer each prompt in [`aurora-eda.qmd`](aurora-eda.qmd
 #| label: setup
 library(dplyr)
 library(ggplot2)
-source("athena.R")
+source(here::here("posit-assistant-eda", "athena.R"))
 
 whoami()
 ```
