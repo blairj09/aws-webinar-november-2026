@@ -28,13 +28,30 @@ This file is a starting point, not a finished analysis. Run the setup cell. Then
 
 There are no keys to set. In Positron on Amazon SageMaker, AWS credentials come from the Space's execution role.
 
+The queries run on Amazon Athena powered by DuckDB (preview), through the `aurora-duckdb` workgroup. To use Athena engine version 3 instead, delete the `Sys.setenv()` line.
+
 ```{r}
 #| label: setup
 library(dplyr)
 library(ggplot2)
+
+Sys.setenv(POSIT_DEMO_WORKGROUP = "aurora-duckdb")
 source("athena.R")
+source("context.R")
 
 whoami()
+athena_workgroup()
+```
+
+## Start with the business context
+
+Before you write any code, ask AWS Context what the data means. AWS Context keeps a context graph of the `aurora_lending` tables and their business definitions. It answers with your role's permissions and cites its sources.
+
+```{r}
+#| label: context
+context_ask(
+  "What does charged off mean in this data, and which loan purpose has the highest charge-off rate?"
+)
 ```
 
 ## 1. Orient
@@ -58,6 +75,12 @@ Open `loans` in the Data Explorer to sort, filter, and check each column's summa
 ## 5. Ask a follow-up
 
 > Small business loans have the highest charge-off rate. Is that explained by FICO? Compare charge-off rates by product within each FICO band.
+
+::: {.callout-tip}
+## Try another model
+
+Switch Posit Assistant's model to Ergo 1.0, Amazon's new open-weights model in Amazon Bedrock, and ask the same follow-up. The same IAM policy, invocation logs, and guardrails apply to every model.
+:::
 
 ## 6. Account for time on book
 
